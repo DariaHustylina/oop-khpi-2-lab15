@@ -1,0 +1,30 @@
+@startuml
+participant Main
+participant "queue : SafeRequestQueue" as Queue
+participant "Thread 1" as T1
+participant "Thread 2" as T2
+
+Main -> Queue : new SafeRequestQueue()
+Main -> T1 : new Thread(OperatorTask)
+Main -> T2 : new Thread(OperatorTask)
+Main -> T1 : start()
+Main -> T2 : start()
+
+par Паралельне виконання
+    T1 -> Queue : enqueue(Request)
+    activate Queue
+    note right: Монітор захоплено T1.\nT2 очікує.
+    Queue --> T1
+    deactivate Queue
+
+    T2 -> Queue : enqueue(Request)
+    activate Queue
+    Queue --> T2
+    deactivate Queue
+end
+
+Main -> T1 : join()
+Main -> T2 : join()
+Main -> Queue : getTotalProcessed()
+return фінальний результат
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+package ua.khpi.oop.lab15 {
+    interface RequestQueue {
+        + enqueue(Request req)
+        + dequeue() : Request
+        + getActiveCount() : int
+        + getTotalProcessed() : int
+    }
+
+    class UnsafeRequestQueue implements RequestQueue {
+        - activeCount : int
+        - totalProcessed : int
+        + enqueue(Request req)
+        + dequeue() : Request
+    }
+
+    class SafeRequestQueue implements RequestQueue {
+        - activeCount : int
+        - totalProcessed : int
+        + enqueue(Request req)
+        + dequeue() : Request
+    }
+
+    class Request {
+        - id : int
+        - data : String
+    }
+
+    class OperatorTask implements Runnable {
+        - queue : RequestQueue
+        - iterations : int
+        + run()
+    }
+
+    class Main {
+        + main(String[] args)
+    }
+
+    OperatorTask o--> RequestQueue
+    OperatorTask ..> Request
+}
+@enduml
